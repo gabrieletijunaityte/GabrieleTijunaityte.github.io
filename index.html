@@ -15,7 +15,7 @@
 
 <body>
     <!-- ===== HEADER ===== -->
-    <header class="header" id="header">
+    <header class="header header-sticky" id="header">
         <div class="container container-lg">
             <div class="header-nav">
                 <a class="logo" href="#about">Gabriele Tijunaityte</a>
@@ -42,15 +42,38 @@
 
                 <!-- LEFT -->
                 <div class="hero-content hero-content--left">
-                    <h1 class="hero-heading"><span class="hero-name-part">Gabrielė</span> <span class="hero-name-part">Tijūnaitytė</span></h1>
+                    <h1 class="hero-heading hero-name"><span class="hero-name-part">Gabrielė</span> <span class="hero-name-part">Tijūnaitytė</span></h1>
 
-                    <!-- Role tag -->
-                    <div class="hero-greetings-row hero-greetings-row--left">
+                     <div class="hero-about" data-aos="fade-up" data-aos-duration="1000">
+                        <h2 class="col-heading">About</h2>
+                        <p class="about-descr">
+                            I am Gabrielė Tijūnaitytė, a <b>Doctoral Researcher</b> at the MEO-Lab, University of Bonn,
+                            specializing in <b>AI for Earth Observations </b>.
+
+                            <br /><br />
+                            With an MSc in Geo-Information Science from Wageningen University and prior experience as a Research Engineer,
+                            my work sits at the intersection of deep learning, computer vision, and geospatial analysis.
+                            I am dedicated to building data-driven environmental solutions.
+
+                            <br /><br />
+                            My current <b>research focuses on Implicit Neural Representations to learn better continuous
+                            neural representations of the Earth and its dynamics from Earth Observation data.</b>
+                        </p>
+                     </div>
+                </div>
+
+                <!-- RIGHT: photo -->
+                <div class="hero-img">
+                    <img class="hero-photo" alt="Picture of Gabrielė." src="img/hero/hero_2_crop.png" />
+                    <!-- Tags below photo -->
+                    <div class="hero-greetings-row hero-tags">
                         <span class="hero-greeting">✦ Doctoral Researcher</span>
-                        <span class="hero-greeting">📍 Bonn, Germany</span>
+                    </div>
+                    <div class="hero-greetings-row hero-tags">
+                        <span class="hero-greeting">📍 University of Bonn, Germany</span>
                     </div>
                     <!-- Social links -->
-                    <div class="hero-greetings-row hero-greetings-row--left" style="margin-top: 8px;">
+                    <div class="hero-greetings-row hero-tags">
                         <a class="hero-greeting hero-greeting-link" href="https://github.com/gabrieletijunaityte" target="_blank">
                             <img alt="" src="img/social_icons/github.svg" /> GitHub
                         </a>
@@ -61,39 +84,9 @@
                             <img alt="" src="img/social_icons/email.svg" /> Email
                         </a>
                     </div>
-                    <div class="hero-actions--left">
-                        <a class="btn btn-blue" href="#contact">Get in Touch</a>
-                    </div>
                 </div>
 
-                <!-- RIGHT: photo -->
-                <div class="hero-img">
-                    <img alt="Picture of Gabrielė." src="img/hero/hero_2.png" />
-                </div>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== ABOUT ===== -->
-    <section class="about-section" id="about-text">
-        <div class="container container-lg">
-            <div data-aos="fade-up" data-aos-duration="1000">
-                <h2 class="col-heading">About</h2>
-                <p class="about-descr">
-                    I am Gabrielė Tijūnaitytė, a <b>Doctoral Researcher</b> at the MEO-Lab, University of Bonn,
-                    specializing in AI for Earth Observations.
-                    <br /><br />
-                    With a strong foundation in Geo-Information Science, my work lies at the intersection of
-                    deep learning, computer vision, and geospatial analysis. My current research focuses on
-                    Implicit Neural Representations for Geospatial Data—specifically, learning better continuous
-                    neural representations of the Earth and its dynamics from Earth Observation data.
-                    I am dedicated to building impactful, data-driven solutions to environmental challenges,
-                    drawing on my broader expertise in multi-modal satellite imagery, large vision-language
-                    models, and contrastive deep learning.
-                    <br /><br />
-                    Outside of research, I enjoy trying out new recipes and running.
-                </p>
             </div>
         </div>
     </section>
@@ -130,14 +123,15 @@
                     </h3>
                     <p class="pub-authors"><b>Gabrielė Tijūnaitytė</b>, Emanuele Dalsasso, Marc Rußwurm</p>
                     <div class="pub-links">
+                        <span class="pub-badge pub-badge--award"><span class="pub-badge-icon">🏆</span>Best Poster Award</span>
                         <a class="pub-badge" href="https://openreview.net/forum?id=hNSpRAdnOq" target="_blank">OpenReview</a>
                         <a class="pub-badge" href="https://github.com/gabrieletijunaityte/PatchMatch" target="_blank">GitHub</a>
-                        <a class="pub-badge pub-badge--demo" href="quiz/main.html" target="_blank">🎮 Play Demo</a>
+                        <a class="pub-badge pub-badge--demo" href="quiz/main.html" target="_blank"><span class="pub-badge-icon">🎮</span>Play Demo</a>
                     </div>
                 </div>
 
                 <div class="pub-item">
-                    <div class="pub-venue">arXiv &middot; 2026</div>
+                    <div class="pub-venue">arXiv &middot; Preprint &middot;2026</div>
                     <h3 class="pub-title">
                         <a href="https://arxiv.org/abs/2605.18667" target="_blank">
                             Better Together: Evaluating the Complementarity of Earth Embedding Models
@@ -167,7 +161,7 @@
                     <div class="education-timeline">
 
                         <div class="education-item">
-                            <span class="tl-dot"></span>
+                            <span class="tl-dot tl-dot--current"></span>
                             <div class="education-year">Oct 2026 – Present</div>
                             <div class="education-content">
                                 <h3 class="edu-title">Doctoral Researcher</h3>
@@ -307,7 +301,7 @@
                                 </div>
                                 <p class="uni-description">Machine &amp; Deep Learning · Data Sciences.</p>
                                 <div class="thesis-container">
-                                    <p class="thesis-description"><strong>Thesis:</strong> Contrastive deep learning for matching marine debris patches across PlanetScope and Sentinel-2 imagery.</p>
+                                    <p class="thesis-description"><strong>Thesis:</strong> Contrastive deep learning for matching marine debris patches across PlanetScope and Sentinel-2 imagery. <span class="pub-badge pub-badge--award thesis-award"><span class="pub-badge-icon">🏆</span>Folkert Hellinga MSc Thesis Award</span></p>
                                 </div>
                             </div>
                         </div>

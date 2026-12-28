@@ -27,35 +27,52 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Sticky header + go-to-top after scrolling past hero
-  window.addEventListener("scroll", function () {
+  // Header is always sticky; go-to-top appears after scrolling past hero
+  const toggleGoToTop = () => {
+    if (!goToTop) return;
     const triggerHeight = hero ? hero.offsetHeight - 170 : 200;
-    if (window.scrollY > triggerHeight) {
-      header.classList.add("header-sticky");
-      if (goToTop) goToTop.classList.add("reveal");
-    } else {
-      header.classList.remove("header-sticky");
-      if (goToTop) goToTop.classList.remove("reveal");
-    }
-  });
+    goToTop.classList.toggle("reveal", window.scrollY > triggerHeight);
+  };
 
-  // Scroll-based active nav link highlighting
-  const sections = document.querySelectorAll("section[id], div[id]");
-  const navLinks = document.querySelectorAll("header nav a");
+  // Active nav link underline
+  const navLinks = Array.from(document.querySelectorAll("header nav a.nav-link"));
+  const hashLinks = navLinks.filter((l) => l.getAttribute("href").startsWith("#"));
 
-  window.addEventListener("scroll", () => {
-    let current = "";
-    sections.forEach((sec) => {
-      const offset = sec.offsetTop - 200;
-      if (window.scrollY >= offset) {
-        current = sec.getAttribute("id");
+  const setActive = (link) => {
+    navLinks.forEach((l) => l.classList.toggle("active", l === link));
+  };
+
+  if (hashLinks.length) {
+    // Single-page view: highlight the section currently in view.
+    // Only sections that a nav link points to are tracked; sections in between
+    // (e.g. #about-text) keep the previous link active.
+    const targets = hashLinks
+      .map((link) => ({ link, sec: document.querySelector(link.getAttribute("href")) }))
+      .filter((t) => t.sec);
+
+    const updateActive = () => {
+      const headerH = header ? header.offsetHeight : 0;
+      const pos = window.scrollY + headerH + 120;
+      let current = targets[0];
+      targets.forEach((t) => {
+        if (t.sec.getBoundingClientRect().top + window.scrollY <= pos) current = t;
+      });
+      // At the very bottom, the last section may be too short to reach the threshold
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = targets[targets.length - 1];
       }
-    });
-    navLinks.forEach((link) => {
-      link.classList.remove("active");
-      if (link.getAttribute("href") === `#${current}`) {
-        link.classList.add("active");
-      }
-    });
-  });
+      if (current) setActive(current.link);
+    };
+
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+    updateActive();
+  } else {
+    // Multi-page view: highlight the link for the current page.
+    const page = location.pathname.split("/").pop() || "index.html";
+    setActive(navLinks.find((l) => l.getAttribute("href") === page));
+  }
+
+  window.addEventListener("scroll", toggleGoToTop, { passive: true });
+  toggleGoToTop();
 });

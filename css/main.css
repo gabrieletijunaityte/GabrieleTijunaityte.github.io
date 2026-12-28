@@ -35,6 +35,7 @@
 /* Common styles */
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 76px; /* keep anchor targets clear of the fixed header */
     overflow-x: hidden;
 }
 
@@ -432,7 +433,7 @@ a.hero-greeting-link:hover img {
     align-items: flex-end;
 }
 
-.hero-img img {
+.hero-img > img {
     display: block;
     position: relative;
     max-height: 520px;
@@ -446,9 +447,6 @@ a.hero-greeting-link:hover img {
     .hero-row {
         flex-direction: column;
         gap: 0;
-    }
-    .hero-img {
-        display: none;
     }
     .hero-content {
         text-align: center;
@@ -974,6 +972,12 @@ a.hero-greeting-link:hover img {
     flex-shrink: 0;
 }
 
+/* Current role: gold dot (matches award badges) */
+.tl-dot--current::before {
+    background: #f5b301;
+    box-shadow: 0 0 0 3px rgba(245,179,1,0.25);
+}
+
 .education-year {
     font-size: 13px;
     font-weight: 600;
@@ -1280,8 +1284,15 @@ a.hero-greeting-link:hover img {
 }
 
 .pub-badge {
-    display: inline-block;
-    padding: 3px 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 24px;
+    line-height: 1;
+    box-sizing: border-box;
+    padding: 0 10px;
+    white-space: nowrap;
     border-radius: var(--radius-pill);
     font-size: 12px;
     font-weight: 600;
@@ -1297,6 +1308,27 @@ a.hero-greeting-link:hover img {
     background: var(--accent-gradient);
     color: #fff;
     border-color: transparent;
+}
+
+/* Emoji glyphs are taller than text; keep them from stretching the badge */
+.pub-badge .pub-badge-icon {
+    font-size: 11px;
+    line-height: 1;
+}
+
+/* Award badge: not a link, gold accent */
+.pub-badge--award,
+.pub-badge--award:hover {
+    background: #fff7e0;
+    color: #8a5a00;
+    border: 1px solid rgba(214,158,46,0.45);
+    cursor: default;
+}
+
+.thesis-award {
+    vertical-align: middle;
+    margin-left: 6px;
+    font-weight: 700;
 }
 
 /* Certificates */
@@ -1604,7 +1636,7 @@ a.hero-greeting-link:hover img {
 /* ── Resume section ── */
 .resume-page-section {
     padding: 72px 0 60px;
-    background: var(--primary-bg-color);
+    background: var(--hero-bg);
     border-top: 1px solid var(--gray-color);
 }
 
@@ -1662,7 +1694,7 @@ a.hero-greeting-link:hover img {
 /* ── Contact section ── */
 .contact-page {
     padding: 72px 0 100px;
-    background: var(--hero-bg);
+    background: var(--primary-bg-color);
     border-top: 1px solid var(--gray-color);
     text-align: center;
 }
@@ -1868,12 +1900,27 @@ a.hero-greeting-link:hover img {
 
 /* ── Bigger hero image ── */
 .hero-img {
-    flex: 0 1 500px;
-    max-width: 500px;
+    flex: 0 1 380px;
+    max-width: 380px;
 }
 
-.hero-img img {
-    max-height: 640px;
+.hero-img > img {
+    max-height: 380px;
+}
+
+/* Photo with tag rows stacked underneath */
+.hero-img {
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-img .hero-greetings-row {
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+.hero-img .hero-greetings-row + .hero-greetings-row {
+    margin-top: 8px;
 }
 
 /* ── About + Skills side-by-side layout ── */
@@ -1905,8 +1952,8 @@ a.hero-greeting-link:hover img {
 
 /* ── Publications full-width 2-col grid ── */
 .publications-section {
-    padding: 64px 0 60px;
-    background: var(--hero-bg);
+    padding: 48px 0 60px;
+    background: var(--primary-bg-color);
     border-top: 1px solid var(--gray-color);
 }
 
@@ -2304,5 +2351,53 @@ a.hero-greeting-link:hover img {
         display: grid;
         grid-template-columns: 1fr 1fr;
         max-width: 760px;
+    }
+}
+
+/* ── Hero on wide screens: more space between text and photo columns ── */
+@media (min-width: 901px) {
+    .hero .hero-row {
+        column-gap: clamp(48px, 7vw, 96px);
+        flex-wrap: nowrap;  /* columns shrink instead of wrapping */
+    }
+}
+
+/* ── Hero on narrow screens: photo → name → tags → about ── */
+@media (max-width: 900px) {
+    /* .hero prefix beats the row-gap set in media.css */
+    .hero .hero-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+    /* Flatten both columns so their children can be reordered */
+    .hero-content,
+    .hero-img {
+        display: contents;
+    }
+    .hero-photo {
+        order: 1;
+        max-width: 260px;
+        max-height: 340px;
+        margin: 24px auto 8px;
+    }
+    .hero-name {
+        order: 2;
+        text-align: center;
+        margin: 8px 0 12px;
+    }
+    .hero-img .hero-tags {
+        order: 3;
+        justify-content: center;
+        margin-top: 0;
+    }
+    .hero-img .hero-tags + .hero-tags {
+        margin-top: 8px;
+    }
+    .hero-about {
+        order: 4;
+        margin-top: 32px;
+        text-align: left;
+        width: 100%;
     }
 }
